@@ -3,12 +3,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Text;
 
-// Переконайтесь, що всі класи та інтерфейси вище доступні
-// (напр., в одному файлі або в різних файлах з 'using')
 
 public class Program
 {
-    // ВАЖЛИВО: Замініть це на ваш рядок підключення до MySQL
     private const string ConnectionString = "Server=localhost;Database=RealEstateDB;User=admin;Password=qwerty1234;";
 
     public static async Task Main(string[] args)
@@ -19,7 +16,7 @@ public class Program
 
         // Потрібно попередньо додати дані в БД, щоб цей код спрацював
         // Наприклад, користувачів з ID 1 (Admin) та 2 (Manager), та клієнта з ID 5
-        const int clientIdToArchive = 5;
+        const int clientIdToArchive = 1;
         const int currentUserId = 1; // ID Адміна
         const int managerId = 2; // ID Менеджера
 

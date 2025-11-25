@@ -1,5 +1,5 @@
 ﻿using System.Data;
-using Microsoft.Data.SqlClient;
+using MySql.Data.MySqlClient;
 
 public class UnitOfWork : IUnitOfWork
 {
@@ -21,11 +21,11 @@ public class UnitOfWork : IUnitOfWork
     // 1. Починаємо транзакцію
     public void BeginTransaction()
     {
-        _connection = new SqlConnection(_connectionString);
+        _connection = new MySqlConnection(_connectionString);
         _connection.Open();
         _transaction = _connection.BeginTransaction();
 
-        // 2. Створюємо репозиторії, передаючи їм транзакцію
+        // 2. Створюємо репозиторії, передаючи їм трансакцію
         // Це гарантує, що всі вони працюють в єдиному контексті
         PropertyRepository = new PropertyRepository(_transaction);
         TaskRepository = new TaskRepository(_transaction);
@@ -52,6 +52,7 @@ public class UnitOfWork : IUnitOfWork
 
     public void Rollback()
     {
+        if (_transaction == null) return;
         try
         {
             _transaction.Rollback();
@@ -79,4 +80,6 @@ public class UnitOfWork : IUnitOfWork
 
         GC.SuppressFinalize(this);
     }
+
+    public bool HasActiveTransaction => _transaction != null;
 }
